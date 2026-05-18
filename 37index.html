@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Text Summarizer</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#0f172a;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:600px;
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    color:white;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+textarea{
+    width:100%;
+    height:180px;
+    padding:15px;
+    border:none;
+    outline:none;
+    resize:none;
+    border-radius:12px;
+    background:#334155;
+    color:white;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:#22c55e;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+.result{
+    margin-top:20px;
+    background:#334155;
+    padding:15px;
+    border-radius:12px;
+    line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>AI Text Summarizer</h2>
+
+    <textarea id="input"
+    placeholder="Uzun text yozing..."></textarea>
+
+    <button onclick="summarizeText()">
+        Summarize
+    </button>
+
+    <div class="result" id="result">
+        Summary shu yerda chiqadi...
+    </div>
+
+</div>
+
+<script>
+
+function summarizeText(){
+
+    let text =
+    document.getElementById("input").value;
+
+    let result =
+    document.getElementById("result");
+
+    if(text.trim() === ""){
+
+        result.innerHTML =
+        "Text yozing ❌";
+
+        return;
+    }
+
+    // Demo summarize
+    let words =
+    text.split(" ");
+
+    let summary =
+    words.slice(0,25).join(" ");
+
+    result.innerHTML =
+    summary + "...";
+}
+
+</script>
+
+</body>
+</html>
